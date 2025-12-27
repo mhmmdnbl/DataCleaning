@@ -7,9 +7,9 @@ st.set_page_config(page_title="Clean Your Data", layout="wide", page_icon="🧹"
 st.title("🧹 Clean Your Data")
 st.write("Upload a **CSV or Excel** file and clean your data easily")
 
-# -----------------------------
+
 # File upload
-# -----------------------------
+
 uploaded_file = st.file_uploader("📁 Upload Your File", type=["csv", "xlsx"])
 
 if uploaded_file is not None:
@@ -34,15 +34,15 @@ if uploaded_file is not None:
 
     st.success("✅ File Uploaded Successfully")
 
-    # -----------------------------
+   
     # Preview
-    # -----------------------------
+    
     st.write("**👀 Data Preview**")
     st.dataframe(st.session_state.clean_df.head())
 
-    # -----------------------------
+    
     # Data Quality Info
-    # -----------------------------
+  
     st.write("**📊 Data Quality Summary**")
     st.write("Number Of Rows: ", df.shape[0])
     st.write("Number Of Columns: ", df.shape[1])
@@ -52,9 +52,9 @@ if uploaded_file is not None:
     st.write("**Missing Values Per Column**")
     st.dataframe(st.session_state.clean_df.isnull().sum())
 
-    # -----------------------------
+   
     # Cleaning Buttons
-    # -----------------------------
+ 
     st.write("**🧼 Cleaning Options**")
 
     col1, col2, col3 = st.columns(3)
@@ -80,15 +80,15 @@ if uploaded_file is not None:
             st.session_state.clean_df = st.session_state.clean_df.drop_duplicates()
             st.success("Duplicate records removed")
 
-    # -----------------------------
+   
     # Cleaned Preview
-    # -----------------------------
+  
     st.write("**✅ Cleaned Data Preview**")
     st.dataframe(st.session_state.clean_df.head())
 
-    # -----------------------------
+    
     # Download cleaned file
-    # -----------------------------
+    
     st.write("**⬇️ Download Cleaned File**")
 
     def to_csv(df):
@@ -102,4 +102,5 @@ if uploaded_file is not None:
     )
 
 else:
+
     st.info("Please upload a CSV or Excel file to begin.")
